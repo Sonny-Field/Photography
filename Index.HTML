@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonny's Photo Journal</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --text: #f3f4f6;
+      --muted: #b5bcc8;
+      --line: #2a303b;
+      --accent: #d7b26d;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 17, 21, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav ul {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      transition: 0.2s ease;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 48px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+      font-weight: bold;
+    }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 14px;
+    }
+
+    section { padding: 26px 0 54px; }
+
+    .section-shell {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 { font-size: 1.6rem; }
+    .section-title p { color: var(--muted); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+    }
+
+    .photo-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .photo-link {
+      display: block;
+      color: inherit;
+    }
+
+    .photo-card img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 0;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .project-card img {
+      object-position: top center;
+    }
+
+    .project-ongoing {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(215, 178, 109, 0.18);
+    }
+
+    .project-complete {
+      border-color: #3fa86f;
+      box-shadow: 0 0 0 1px rgba(63, 168, 111, 0.2);
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-ongoing {
+      background: rgba(215, 178, 109, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(215, 178, 109, 0.35);
+    }
+
+    .status-complete {
+      background: rgba(63, 168, 111, 0.14);
+      color: #7ad39c;
+      border: 1px solid rgba(63, 168, 111, 0.4);
+    }
+
+    .caption { padding: 14px; }
+
+    .project-card .caption {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-card .status-pill {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+    .caption h3 { font-size: 1rem; margin-bottom: 6px; }
+    .caption p { color: var(--muted); font-size: 0.95rem; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .contact-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .portrait-grid {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .portrait-card {
+      width: 92px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .portrait-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .portrait-card .caption {
+      display: none;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .tips {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      z-index: 1000;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 1000px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox img {
+      max-height: 80vh;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+    }
+
+    .lightbox-caption {
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .gallery { grid-template-columns: 1fr 1fr; }
+
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-header {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-grid,
+      .gallery { grid-template-columns: 1fr; }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav { align-items: flex-start; flex-direction: column; }
+
+      .portrait-grid {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">Sonny <span>Field</span></a>
+      <nav>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#japan-r50">Japan</a></li>
+          <li><a href="#uk-r50">UK</a></li>
+          <li><a href="#japan">Japan Archive</a></li>
+          <li><a href="#uk">UK Archive</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Photography from Japan, the UK, and the quiet moments in between.</h1>
+          <p>
+            A personal photo journal featuring archive iPhone photo collections from Japan and the UK, alongside newer collections taken with a Canon EOS R50.
+          </p>
+          <div class="button-row">
+            <a class="button primary" href="#about">About me</a>
+          </div>
+          <p class="tips">
+            The archive collections below are my <strong>iPhone photos</strong>. Newer collections are taken with a <strong>Canon EOS R50</strong>.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <img src="photos/hero.JPEG" alt="Main featured photo" />
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container section-shell">
+        <div class="section-title">
+          <div>
+            <h2>Projects</h2>
+            <p>Click any image to open it larger.</p>
+          </div>
+        </div>
+
+        <div class="gallery projects-grid">
+          <article class="photo-card project-card project-ongoing" data-full="photos/project-camera.JPEG" data-caption="Camera — learning how to use the Canon EOS R50.">
+            <img src="photos/project-camera.JPEG" alt="Camera Project" />
+            <div class="caption">
+              <h3>Camera</h3>
+              <p>Learning how to use the Canon EOS R50.</p>
+              <span class="status-pill status-ongoing">Ongoing</span>
+            </div>
+          </article>
+
+          <article class="photo-card project-card project-ongoing" data-full="photos/current-project.JPEG" data-caption="Japan — preparing for the next trip and the galleries that will come from it.">
+            <img src="photos/current-project.JPEG" alt="Japan Project" />
+            <div class="caption">
+              <h3>Japan</h3>
+              <p>Preparing for the next trip and the galleries that will come from it.</p>
+              <span class="status-pill status-ongoing">Ongoing</span>
+            </div>
+          </article>
+
+          <article class="photo-card project-card project-complete" data-full="photos/project-website.JPEG" data-caption="Website — now complete and live, built as a home for the work.">
+            <img src="photos/project-website.JPEG" alt="Website Project" />
+            <div class="caption">
+              <h3>Website</h3>
+              <p>Now complete and live, built as a home for the work.</p>
+              <span class="status-pill status-complete">Complete</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="japan-r50">
+      <div class="container section-shell">
+        <div class="section-title">
+          <div>
+            <h2>Japan</h2>
+            <p>All of the collections in this section are taken with a Canon EOS R50.</p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <article class="photo-card" data-full="photos/japan-r50-temples-shrines.JPEG" data-caption="Temples & Shrines — torii gates, temple grounds, quiet paths, and spiritual spaces.">
+            <img src="photos/japan-r50-temples-shrines.JPEG" alt="Japan Temples and Shrines" />
+            <div class="caption">
+              <h3>Temples & Shrines</h3>
+              <p>Torii gates, temple grounds, quiet paths, and spiritual spaces.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="photos/japan-r50-wildlife.JPEG" data-caption="Wildlife — animals, birds, and unexpected encounters.">
+            <img src="photos/japan-r50-wildlife.JPEG" alt="Japan Wildlife" />
+            <div class="caption">
+              <h3>Wildlife</h3>
+              <p>Animals, birds, and unexpected encounters.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="photos/japan-r50-nature-landscapes.JPEG" data-caption="Nature & Landscapes — mountains, coastlines, forests, lakes, and wide scenery.">
+            <img src="photos/japan-r50-nature-landscapes.JPEG" alt="Japan Nature and Landscapes" />
+            <div class="caption">
+              <h3>Nature & Landscapes</h3>
+              <p>Mountains, coastlines, forests, lakes, and wide scenery.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="photos/japan-r50-city-architecture.JPEG" data-caption="City & Architecture — streets, stations, buildings, and urban details.">
+            <img src="photos/japan-r50-city-architecture.JPEG" alt="Japan City and Architecture" />
+            <div class="caption">
+              <h3>City & Architecture</h3>
+              <p>Streets, stations, buildings, and urban details.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="photos/japan-r50-nightlife-neon.JPEG" data-caption="Nightlife / Neon — city lights, signs, nightlife, and evening atmosphere.">
+            <img src="photos/japan-r50-nightlife-neon.JPEG" alt="Japan Nightlife and Neon" />
+            <div class="caption">
+              <h3>Nightlife / Neon</h3>
+              <p>City lights, signs, nightlife, and evening atmosphere.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="photos/japan-r50-other.JPEG" data-caption="Other — moments and subjects from Japan that do not fit neatly into the other collections.">
+            <img src="photos/japan-r50-other.JPEG" alt="Japan Other" />
+            <div class="caption">
+              <h3>Other</h3>
+              <p>Moments and subjects that do not fit neatly into the other collections.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="uk-r50">
+      <div class="container section-shell">
+        <div class="section-title">
+          <div>
+            <h2>UK</h2>
+            <p>All of the collections in this section are taken with a Canon EOS R50.</p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <article class="photo-card" data-full="photos/uk-r50-churches-cathedrals.JPEG" data-caption="Churches & Cathedrals — churches, historic sites, and spiritual spaces.">
+            <img src="photos/uk-r50-churches-cathedrals.JPEG" alt="UK Churches and Cathedrals" />
+            <div class="caption">
+              <h3>Churches & Cathedrals</h3>
+              <p>Churches, historic sites, and spiritual spaces.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="photos/uk-r50-wildlife.JPEG" data-caption="Wildlife — birds, animals, and unexpected encounters.">
+            <img src="photos/uk-r50-wildlife.JPEG" alt="UK Wildlife" />
+            <div class="caption">
+              <h3>Wildlife</h3>
+              <p>Birds, animals, and unexpected encounters.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="photos/uk-r50-nature-landscapes.JPEG" data-caption="Nature & Landscapes — hills, woodlands, fields, lakes, and wide scenery.">
+            <img src="photos/uk-r50-nature-landscapes.JPEG" alt="UK Nature and Landscapes" />
+            <div class="caption">
+              <h3>Nature & Landscapes</h3>
+              <p>Hills, woodlands, fields, lakes, and wide scenery.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-full="photos/uk-r50-city-architecture.JPEG" data-caption="City & Architecture — streets, stations, buildings, and urban details.">
+            <img src="photos/uk-r50-city-architecture.JPEG" alt="UK City and Architecture" />
+            <div class="caption">
+              <h3>City & Architecture</h3>
+              <p>Streets, stations, buildings, and urban details.</p>
+            </div>
+          </article>
+
+          <a href="uk-nightlife-neon-gallery.html" class="photo-link">
+            <article class="photo-card">
+              <img src="photos/uk-r50-nightlife-neon.JPEG" alt="UK Nightlife and Neon" />
+              <div class="caption">
+                <h3>Nightlife / Neon</h3>
+                <p>Lights, signs, pubs, and evening atmosphere.<br><strong>Open Gallery</strong></p>
+              </div>
+            </article>
+          </a>
+
+          <article class="photo-card" data-full="photos/uk-r50-other.JPEG" data-caption="Other — moments and subjects from the UK that do not fit neatly into the other collections.">
+            <img src="photos/uk-r50-other.JPEG" alt="UK Other" />
+            <div class="caption">
+              <h3>Other</h3>
+              <p>Moments and subjects that do not fit neatly into the other collections.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="japan">
+      <div class="container section-shell">
+        <div class="section-title">
+          <div>
+            <h2>Japan Archive</h2>
+            <p>All of the collections in this section are iPhone photos.</p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <a href="japan-archive-temples-shrines-gallery.html" class="photo-link">
+            <article class="photo-card">
+              <img src="photos/japan-temples-shrines.JPEG" alt="Temples and Shrines" />
+              <div class="caption">
+                <h3>Temples & Shrines</h3>
+                <p>Torii gates, temple grounds, quiet paths, and spiritual spaces.<br><strong>Open Gallery</strong></p>
+              </div>
+            </article>
+          </a>
+
+          <a href="japan-archive-wildlife-gallery.html" class="photo-link">
+            <article class="photo-card">
+              <img src="photos/japan-wildlife.JPEG" alt="Wildlife" />
+              <div class="caption">
+                <h3>Wildlife</h3>
+                <p>Animals, birds, and unexpected encounters.<br><strong>Open Gallery</strong></p>
+              </div>
+            </article>
+          </a>
+
+          <a href="japan-archive-nature-landscapes-gallery.html" class="photo-link">
+            <article class="photo-card">
+              <img src="photos/japan-nature-landscapes.JPEG" alt="Nature and Landscapes" />
+              <div class="caption">
+                <h3>Nature & Landscapes</h3>
+                <p>Mountains, coastlines, forests, lakes, and wide scenery.<br><strong>Open Gallery</strong></p>
+              </div>
+            </article>
+          </a>
+
+          <a href="japan-archive-city-architecture-gallery.html" class="photo-link">
+            <article class="photo-card">
+              <img src="photos/japan-city-architecture.JPEG" alt="City and Architecture" />
+              <div class="caption">
+                <h3>City & Architecture</h3>
+                <p>Streets, stations, buildings, and urban details.<br><strong>Open Gallery</strong></p>
+              </div>
+            </article>
+          </a>
+
+          <a href="japan-archive-nightlife-neon-gallery.html" class="photo-link">
+            <article class="photo-card">
+              <img src="photos/japan-nightlife-neon.JPEG" alt="Nightlife and Neon" />
+              <div class="caption">
+                <h3>Nightlife / Neon</h3>
+                <p>City lights, signs, nightlife, and evening atmosphere.<br><strong>Open Gallery</strong></p>
+              </div>
+            </article>
+          </a>
+
+          <a href="japan-archive-other-gallery.html" class="photo-link">
+            <article class="photo-card">
+              <img src="photos/japan-other.JPEG" alt="Other" />
+              <div class="caption">
+                <h3>Other</h3>
+                <p>Moments and subjects that do not fit neatly into the other collections.<br><strong>Open Gallery</strong></p>
+              </div>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="uk">
+      <div class="container section-shell">
+        <div class="section-title">
+          <div>
+            <h2>UK Archive</h2>
+            <p>All of the collections in this section are iPhone photos.</p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <a href="uk-archive-gallery.html" class="photo-link">
+            <article class="photo-card">
+              <img src="photos/uk-all-photos.JPEG" alt="All UK photos" />
+              <div class="caption">
+                <h3>All Photos</h3>
+                <p>The full UK iPhone photo collection.<br><strong>Open Gallery</strong></p>
+              </div>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container section-shell">
+        <div class="about">
+        <div class="panel" id="contact">
+          <h2 style="margin-bottom: 12px;">About Me</h2>
+          <p>
+            I’m Sonny, a photographer at the very beginning of the journey, and it’s something I’ve quickly grown to love. I’m drawn to capturing the everyday and the normal — ordinary places, quiet details, and small moments that can easily be missed. A lot of my earlier photos were taken on iPhone, and more recent work is being photographed on a Canon EOS R50.
+          </p>
+          <p style="margin-top: 12px;">
+            I’ve always had an adventurous side in me that calls me toward new places and new experiences. I like trying new things, staying open-minded, and exploring with curiosity. For me, photography is a way of holding onto those moments and sharing the atmosphere of the places that stand out to me.
+          </p>
+          <div style="margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);">
+            <div class="contact-header">
+              <div class="contact-text">
+                <h2 style="margin-bottom: 12px;">Contact</h2>
+                <p>Email: Sonny.Field@outlook.com</p>
+                <p>Instagram: @sonnywf92</p>
+              </div>
+
+              <div class="portrait-grid">
+                <div class="portrait-card">
+                  <img src="photos/portrait-closeup.JPEG" alt="Portrait close-up of Sonny" />
+                </div>
+
+                <div class="portrait-card">
+                  <img src="photos/portrait-kimono.JPEG" alt="Full body portrait of Sonny in a kimono" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Sonny Field. Site created and built by me using HTML.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="closeLightbox">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImage" src="" alt="Expanded photo" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.photo-card');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightbox = document.getElementById('closeLightbox');
+
+    cards.forEach(card => {
+      if (!card.dataset.full) return;
+
+      card.addEventListener('click', () => {
+        lightboxImage.src = card.dataset.full;
+        lightboxCaption.textContent = card.dataset.caption || '';
+        lightbox.classList.add('open');
+      });
+    });
+
+    closeLightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+        lightboxImage.src = '';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('open');
+        lightboxImage.src = '';
+      }
+    });
+  </script>
+</body>
+</html>
+

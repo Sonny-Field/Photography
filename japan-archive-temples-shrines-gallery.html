@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japan Archive Temples & Shrines | Sonny Field</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --text: #f3f4f6;
+      --muted: #b5bcc8;
+      --line: #2a303b;
+      --accent: #d7b26d;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 17, 21, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .back-link {
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+
+    main {
+      padding: 42px 0 64px;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .page-indicator {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .control-btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .control-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .control-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .photo-item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .photo-button {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      display: block;
+    }
+
+    .photo-item img {
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .photo-copy {
+      padding: 14px;
+    }
+
+    .photo-copy h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .photo-copy p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      z-index: 1000;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 1100px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox img {
+      max-height: 78vh;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+    }
+
+    .lightbox-caption {
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">Sonny <span>Field</span></a>
+      <a href="index.html#japan" class="back-link">← Back to main site</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>Japan Archive — Temples & Shrines</h1>
+        <p>
+          A gallery of earlier Japan temples and shrines photographs taken on iPhone. Thank you for taking the time to view the photographs.
+        </p>
+      </section>
+
+      <div class="toolbar">
+        <div class="page-indicator" id="pageIndicator">Page 1</div>
+        <div class="controls">
+          <button class="control-btn" id="prevBtn">← Previous</button>
+          <button class="control-btn" id="nextBtn">Next →</button>
+        </div>
+      </div>
+
+      <section class="gallery-grid" id="galleryGrid"></section>
+
+      <div class="toolbar" style="margin-top: 18px;">
+        <div class="page-indicator">Japan Archive Temples & Shrines Gallery</div>
+        <div class="controls">
+          <button class="control-btn" id="prevBtnBottom">← Previous</button>
+          <button class="control-btn" id="nextBtnBottom">Next →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Sonny Field. Japan Archive Temples & Shrines gallery.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="closeLightbox">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImage" src="" alt="Expanded photo" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    const photos = [
+
+      { page: 1, src: 'photos/japan-archive-temples-shrines-001.JPEG', title: 'Kinkaku-ji', caption: 'Kita-ku, Kyoto. Famous Golden Pavilion.' },
+      { page: 1, src: 'photos/japan-archive-temples-shrines-002.JPEG', title: 'Kinkaku-ji', caption: 'Kita-ku, Kyoto. Famous Golden Pavilion.' },
+      { page: 1, src: 'photos/japan-archive-temples-shrines-003.JPEG',title: 'Kinkaku-ji', caption: 'Kita-ku, Kyoto. Famous Golden Pavilion.' },
+      { page: 1, src: 'photos/japan-archive-temples-shrines-004.JPEG', title: 'Kinkaku-ji', caption: 'Kita-ku, Kyoto. Famous Golden Pavilion.' },
+      { page: 1, src: 'photos/japan-archive-temples-shrines-005.JPEG', title: 'Kinkaku-ji', caption: 'Kita-ku, Kyoto. Famous Golden Pavilion.' },
+      { page: 1, src: 'photos/japan-archive-temples-shrines-006.JPEG', title: 'Kinkaku-ji', caption: 'Kita-ku, Kyoto. Famous Golden Pavilion.' },
+      { page: 1, src: 'photos/japan-archive-temples-shrines-007.JPEG', title: 'Kinkaku-ji', caption: 'Kita-ku, Kyoto. Famous Golden Pavilion.' },
+      { page: 1, src: 'photos/japan-archive-temples-shrines-008.JPEG', title: 'Kennin-ji', caption: 'Gion, Higashiyama-ku - Hatto (Dharma Hall).' },
+      { page: 1, src: 'photos/japan-archive-temples-shrines-009.JPEG', title: 'Kennin-ji', caption: 'Gion, Higashiyama-ku - Hatto (Dharma Hall).' },
+
+      { page: 2, src: 'photos/japan-archive-temples-shrines-010.JPEG', title: 'Kiyomizu-dera', caption: 'Niomon Gate / Sanjunoto, Higashiyama, Kyoto.' },
+      { page: 2, src: 'photos/japan-archive-temples-shrines-011.JPEG', title: 'Kiyomizu-dera', caption: 'Niomon Gate / Sanjunoto, Higashiyama, Kyoto.' },
+      { page: 2, src: 'photos/japan-archive-temples-shrines-012.JPEG', title: 'Kiyomizu-dera', caption: 'Niomon Gate / Sanjunoto, Higashiyama, Kyoto.' },
+      { page: 2, src: 'photos/japan-archive-temples-shrines-013.JPEG', title: 'Kiyomizu-dera', caption: 'Niomon Gate / Sanjunoto, Higashiyama, Kyoto.' },
+      { page: 2, src: 'photos/japan-archive-temples-shrines-014.JPEG', title: 'Kiyomizu-dera', caption: 'Niomon Gate / Sanjunoto, Higashiyama, Kyoto.' },
+      { page: 2, src: 'photos/japan-archive-temples-shrines-015.JPEG', title: 'Pagoda - looking towards Hondo', caption: 'Higashiyama, Kyoto.' },
+      { page: 2, src: 'photos/japan-archive-temples-shrines-016.JPEG', title: 'Hondo / Main Hall', caption: 'Higashiyama, Kyoto.' },
+
+      { page: 3, src: 'photos/japan-archive-temples-shrines-017.JPEG', title: 'Yasaka Shrine Entrance', caption: 'Gion area.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-018.JPEG', title: 'Yasaka Shrine', caption: 'Gion area.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-019.JPEG', title: 'Hōkan-ji Temple / Yasaka Pagoda', caption: 'Kyoto, Sannenzaka / Ninenzaka, Higashiyama - Daytime photograph.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-020.JPEG', title: 'Hōkan-ji Temple / Yasaka Pagoda', caption: 'Kyoto, Sannenzaka / Ninenzaka, Higashiyama - Daytime photograph.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-021.JPEG', title: 'Hōkan-ji Temple / Yasaka Pagoda', caption: 'Kyoto, Sannenzaka / Ninenzaka, Higashiyama - Nighttime photograph.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-022.JPEG', title: 'Hōkan-ji Temple / Yasaka Pagoda', caption: 'Kyoto, Sannenzaka / Ninenzaka, Higashiyama - Nighttime photograph.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-023.JPEG', title: 'Chion-in Temple Sanmon Gate', caption: 'Kyoto, Higashiyama / Maruyama, North Gion - Daytime.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-024.JPEG', title: 'Chion-in Temple Sanmon Gate', caption: 'Kyoto, Higashiyama / Maruyama, North Gion - December with Christmas lights.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-025.JPEG', title: 'Chion-in Temple Sanmon Gate', caption: 'Kyoto, Higashiyama / Maruyama, North Gion - December with Christmas lights.' },
+      { page: 3, src: 'photos/japan-archive-temples-shrines-026.JPEG', title: 'Chion-in Temple Sanmon Gate', caption: 'Kyoto, Higashiyama / Maruyama, North Gion - December with Christmas lights.' },
+
+      { page: 4, src: 'photos/japan-archive-temples-shrines-027.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Entrance of the mountain trail .' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-028.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Photos through the gates on the mountain trail.' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-029.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Photos through the gates on the mountain trail.' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-030.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Photos through the gates on the mountain trail.' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-031.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Top of Mount Inari.' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-032.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Photos through the gates on the mountain trail.' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-033.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Photos through the gates on the mountain trail.' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-034.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Photos through the gates on the mountain trail.' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-035.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Photos through the gates on the mountain trail.' },
+      { page: 4, src: 'photos/japan-archive-temples-shrines-036.JPEG', title: 'Fushimi Inari Taisha', caption: 'Kyoto, Hidden shrine off the main route.' },
+
+      { page: 5, src: 'photos/japan-archive-temples-shrines-037.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+      { page: 5, src: 'photos/japan-archive-temples-shrines-038.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+      { page: 5, src: 'photos/japan-archive-temples-shrines-039.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+      { page: 5, src: 'photos/japan-archive-temples-shrines-040.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+      { page: 5, src: 'photos/japan-archive-temples-shrines-041.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+      { page: 5, src: 'photos/japan-archive-temples-shrines-042.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+      { page: 5, src: 'photos/japan-archive-temples-shrines-043.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+      { page: 5, src: 'photos/japan-archive-temples-shrines-044.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+      { page: 5, src: 'photos/japan-archive-temples-shrines-045.JPEG', title: 'Jōjakkō-ji', caption: 'Sagano/Arashiyama - Northwestern Kyoto.' },
+
+      { page: 6, src: 'photos/japan-archive-temples-shrines-046.JPEG', title: 'Nandaimon', caption: 'Nara, Todai-ji.' },
+      { page: 6, src: 'photos/japan-archive-temples-shrines-047.JPEG', title: 'Nandaimon', caption: 'Nara, Todai-ji.' },
+      { page: 6, src: 'photos/japan-archive-temples-shrines-048.JPEG', title: 'Daibutsuden', caption: 'Nara, Todai-ji.' },
+      { page: 6, src: 'photos/japan-archive-temples-shrines-049.JPEG', title: 'Daibutsuden', caption: 'Nara, Todai-ji.' },
+      { page: 6, src: 'photos/japan-archive-temples-shrines-050.JPEG', title: 'Nara Daibutsu', caption: 'Nara, Todai-ji, Daibutsuden interior' },
+      { page: 6, src: 'photos/japan-archive-temples-shrines-051.JPEG', title: 'Kokūzō Bosatsu, Tōdai-ji, Nara', caption: 'Nara, Todai-ji, Daibutsuden interior' },
+
+      { page: 7, src: 'photos/japan-archive-temples-shrines-052.JPEG', title: 'Christian Cathedral', caption: 'Beppu, Kyushu.' },
+      { page: 7, src: 'photos/japan-archive-temples-shrines-053.JPEG', title: 'Local Shrine', caption: 'Beppu, Kyushu.' },
+      { page: 7, src: 'photos/japan-archive-temples-shrines-054.JPEG', title: 'Local Shrine', caption: 'Beppu, Kyushu - A adult shop at the entrance of the shrine.' },
+      { page: 7, src: 'photos/japan-archive-temples-shrines-055.JPEG', title: 'Lake Kinrin', caption: 'Yufuin.' },
+      { page: 7, src: 'photos/japan-archive-temples-shrines-056.JPEG', title: 'Lake Kinrin', caption: 'Yufuin.' },
+      { page: 7, src: 'photos/japan-archive-temples-shrines-057.JPEG', title: 'Lake Kinrin', caption: 'Yufuin.' },
+      { page: 7, src: 'photos/japan-archive-temples-shrines-058.JPEG', title: 'Lake Kinrin', caption: 'Yufuin.' },
+      { page: 7, src: 'photos/japan-archive-temples-shrines-059.JPEG', title: 'Tori gate', caption: 'Yufuin town.' },
+      { page: 7, src: 'photos/japan-archive-temples-shrines-060.JPEG', title: 'Tori gate', caption: 'Yufuin town.' },
+
+      { page: 8, src: 'photos/japan-archive-temples-shrines-061.JPEG', title: 'Hiroshima Castle', caption: 'Hiroshima.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-062.JPEG', title: 'Hiroshima Castle', caption: 'Hiroshima.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-063.JPEG', title: 'Shrine at Hiroshima Castle', caption: 'Hiroshima.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-064.JPEG', title: 'Shrine at Hiroshima Castle', caption: 'Hiroshima.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-065.JPEG', title: 'Great Torii of Itsukushima Shrine', caption: 'Miyajima.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-066.JPEG', title: 'Fukuyama Castle', caption: 'Photo taken at Fukuyama Station.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-067.JPEG', title: 'Temple Walk / Senkō-ji', caption: 'Onomichi.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-068.JPEG', title: 'Temple Walk / Senkō-ji', caption: 'Onomichi.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-069.JPEG', title: 'Temple Walk / Senkō-ji', caption: 'Onomichi.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-070.JPEG', title: 'Temple Walk / Senkō-ji', caption: 'Onomichi.' },
+      { page: 8, src: 'photos/japan-archive-temples-shrines-071.JPEG', title: 'Temple Walk / Senkō-ji', caption: 'Onomichi.' },
+
+      { page: 9, src: 'photos/japan-archive-temples-shrines-072.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-073.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-074.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-075.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-076.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-077.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-078.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-079.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-080.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-081.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-082.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-083.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-084.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-085.JPEG', title: 'Yūtoku Inari Shrine', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-086.JPEG', title: 'Fox Statue', caption: 'Kashima, Saga.' },
+      { page: 9, src: 'photos/japan-archive-temples-shrines-087.JPEG', title: 'Shopping Street', caption: 'Kashima, Saga.' },
+
+      { page: 10, src: 'photos/japan-archive-temples-shrines-088.JPEG', title: 'Toyokawa Inari Tokyo Betsuin', caption: 'Akasaka, Tokyo.' },
+      { page: 10, src: 'photos/japan-archive-temples-shrines-089.JPEG', title: 'Toyokawa Inari Tokyo Betsuin', caption: 'Akasaka, Tokyo.' },
+      { page: 10, src: 'photos/japan-archive-temples-shrines-090.JPEG', title: 'Imperial Palace', caption: 'East Gardens, Chiyoda, Tokyo.' },
+      { page: 10, src: 'photos/japan-archive-temples-shrines-091.JPEG', title: 'Imperial Palace', caption: 'East Gardens, Chiyoda, Tokyo.' },
+      { page: 10, src: 'photos/japan-archive-temples-shrines-092.JPEG', title: 'Kanda Myojin', caption: 'Chiyoda, Tokyo.' },
+
+      { page: 11, src: 'photos/japan-archive-temples-shrines-093.JPEG', title: 'Hase-dera', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-094.JPEG', title: 'Jizō statues', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-095.JPEG', title: 'Jizō statues', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-096.JPEG', title: 'Jizō statues', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-097.JPEG', title: 'Hase-dera', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-098.JPEG', title: 'Hase-dera', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-099.JPEG', title: 'Tsurugaoka Hachimangū', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-100.JPEG', title: 'Tsurugaoka Hachimangū', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-101.JPEG', title: 'Zeniarai Benzaiten', caption: 'Kamakura.' },
+      { page: 11, src: 'photos/japan-archive-temples-shrines-102.JPEG', title: 'Zeniarai Benzaiten', caption: 'Kamakura - Candid photo of me walking into the caves.' },
+
+      { page: 12, src: 'photos/japan-archive-temples-shrines-103.JPEG', title: 'Unzen Jigoku', caption: 'Nagasaki Prefecture.' },
+      { page: 12, src: 'photos/japan-archive-temples-shrines-104.JPEG', title: 'Unzen Jigoku', caption: 'Nagasaki Prefecture.' },
+      { page: 12, src: 'photos/japan-archive-temples-shrines-105.JPEG', title: 'Unzen Jigoku', caption: 'Nagasaki Prefecture.' },
+      { page: 12, src: 'photos/japan-archive-temples-shrines-106.JPEG', title: 'Unzen Jigoku', caption: 'Nagasaki Prefecture.' },
+      { page: 12, src: 'photos/japan-archive-temples-shrines-107.JPEG', title: 'Unzen Jigoku', caption: 'Nagasaki Prefecture.' },
+      { page: 12, src: 'photos/japan-archive-temples-shrines-108.JPEG', title: 'Naritasan Sapporo Betsuin Shin’eiji', caption: 'Central Sapporo.' }
+    ];
+
+    const pages = [...new Set(photos.map(photo => photo.page))].sort((a, b) => a - b);
+    let currentPageIndex = 0;
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtnBottom = document.getElementById('prevBtnBottom');
+    const nextBtnBottom = document.getElementById('nextBtnBottom');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightbox = document.getElementById('closeLightbox');
+
+    function openLightbox(src, caption) {
+      lightboxImage.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('open');
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+
+      const currentPage = pages[currentPageIndex];
+      const visiblePhotos = photos.filter(photo => photo.page === currentPage);
+
+      visiblePhotos.forEach(photo => {
+        const item = document.createElement('article');
+        item.className = 'photo-item';
+        item.innerHTML = `
+          <button class="photo-button" type="button">
+            <img src="${photo.src}" alt="${photo.title}">
+            <div class="photo-copy">
+              <h3>${photo.title}</h3>
+              <p>${photo.caption}</p>
+            </div>
+          </button>
+        `;
+
+        item.querySelector('.photo-button').addEventListener('click', () => {
+          openLightbox(photo.src, `${photo.title} — ${photo.caption}`);
+        });
+
+        galleryGrid.appendChild(item);
+      });
+
+      pageIndicator.textContent = `Page ${currentPage} of ${pages.length} • ${visiblePhotos.length} photos`;
+
+      prevBtn.disabled = currentPageIndex === 0;
+      prevBtnBottom.disabled = currentPageIndex === 0;
+      nextBtn.disabled = currentPageIndex >= pages.length - 1;
+      nextBtnBottom.disabled = currentPageIndex >= pages.length - 1;
+    }
+
+    function goPrev() {
+      if (currentPageIndex > 0) {
+        currentPageIndex--;
+        renderGallery();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goNext() {
+      if (currentPageIndex < pages.length - 1) {
+        currentPageIndex++;
+        renderGallery();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+    prevBtnBottom.addEventListener('click', goPrev);
+    nextBtnBottom.addEventListener('click', goNext);
+
+    closeLightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+        lightboxImage.src = '';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('open');
+        lightboxImage.src = '';
+      }
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>

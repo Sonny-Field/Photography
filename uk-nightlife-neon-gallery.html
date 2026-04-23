@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Nightlife / Neon | Sonny Field</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --text: #f3f4f6;
+      --muted: #b5bcc8;
+      --line: #2a303b;
+      --accent: #d7b26d;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 17, 21, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .back-link {
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+
+    main {
+      padding: 42px 0 64px;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .page-indicator {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .control-btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .control-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .control-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .photo-item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .photo-button {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      display: block;
+    }
+
+    .photo-item img {
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .photo-copy {
+      padding: 14px;
+    }
+
+    .photo-copy h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .photo-copy p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      z-index: 1000;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 1100px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox img {
+      max-height: 78vh;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+    }
+
+    .lightbox-caption {
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">Sonny <span>Field</span></a>
+      <a href="index.html#uk-r50" class="back-link">← Back to main site</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>UK — Nightlife / Neon</h1>
+        <p>
+          A 2 × 2 gallery for UK nightlife and neon photographs taken with a Canon EOS R50. Use the arrows to move through more images on the same page, then click any photo to open it larger.
+        </p>
+      </section>
+
+      <div class="toolbar">
+        <div class="page-indicator" id="pageIndicator">Showing 1–4 of 12</div>
+        <div class="controls">
+          <button class="control-btn" id="prevBtn">← Previous</button>
+          <button class="control-btn" id="nextBtn">Next →</button>
+        </div>
+      </div>
+
+      <section class="gallery-grid" id="galleryGrid"></section>
+
+      <div class="toolbar" style="margin-top: 18px;">
+        <div class="page-indicator">UK Nightlife / Neon Gallery</div>
+        <div class="controls">
+          <button class="control-btn" id="prevBtnBottom">← Previous</button>
+          <button class="control-btn" id="nextBtnBottom">Next →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Sonny Field. UK Nightlife / Neon gallery.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="closeLightbox">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImage" src="" alt="Expanded photo" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    const photos = [
+      { src: 'photos/uk-nightlife-neon-001.JPEG', title: 'Alfreton Train Station', caption: 'First ever photo with a proper camera :)' },
+     
+
+    ];
+
+    const perPage = 4;
+    let currentPage = 0;
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtnBottom = document.getElementById('prevBtnBottom');
+    const nextBtnBottom = document.getElementById('nextBtnBottom');
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightbox = document.getElementById('closeLightbox');
+
+    function openLightbox(src, caption) {
+      lightboxImage.src = src;
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('open');
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+
+      const start = currentPage * perPage;
+      const end = Math.min(start + perPage, photos.length);
+      const visiblePhotos = photos.slice(start, end);
+
+      visiblePhotos.forEach(photo => {
+        const item = document.createElement('article');
+        item.className = 'photo-item';
+        item.innerHTML = `
+          <button class="photo-button" type="button">
+            <img src="${photo.src}" alt="${photo.title}">
+            <div class="photo-copy">
+              <h3>${photo.title}</h3>
+              <p>${photo.caption}</p>
+            </div>
+          </button>
+        `;
+
+        item.querySelector('.photo-button').addEventListener('click', () => {
+          openLightbox(photo.src, `${photo.title} — ${photo.caption}`);
+        });
+
+        galleryGrid.appendChild(item);
+      });
+
+      const totalPages = Math.ceil(photos.length / perPage);
+      pageIndicator.textContent = `Showing ${start + 1}–${end} of ${photos.length}`;
+
+      prevBtn.disabled = currentPage === 0;
+      prevBtnBottom.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage >= totalPages - 1;
+      nextBtnBottom.disabled = currentPage >= totalPages - 1;
+    }
+
+    function goPrev() {
+      if (currentPage > 0) {
+        currentPage--;
+        renderGallery();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goNext() {
+      const totalPages = Math.ceil(photos.length / perPage);
+      if (currentPage < totalPages - 1) {
+        currentPage++;
+        renderGallery();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+    prevBtnBottom.addEventListener('click', goPrev);
+    nextBtnBottom.addEventListener('click', goNext);
+
+    closeLightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+        lightboxImage.src = '';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('open');
+        lightboxImage.src = '';
+      }
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>
